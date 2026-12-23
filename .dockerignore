@@ -2,3 +2,7 @@
 build
 node_modules
 README.md
+venv/
+__pycache__/
+.env
+.git/

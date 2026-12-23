@@ -1,0 +1,19 @@
+# web = React Router SSR app (repo ka existing Dockerfile, port 3000)
+# api = FastAPI auth backend main.py (browser http://127.0.0.1:8000 call karta hai)
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+    restart: unless-stopped
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./auth.db:/app/auth.db
+    restart: unless-stopped
